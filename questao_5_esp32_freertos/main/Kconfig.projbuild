@@ -1,0 +1,50 @@
+menu "Questão 5 - UART/RS-485"
+
+config Q5_UART_PORT
+    int "Controlador UART"
+    range 0 2
+    default 1
+
+config Q5_UART_TX_GPIO
+    int "GPIO TX"
+    range 0 48
+    default 17
+
+config Q5_UART_RX_GPIO
+    int "GPIO RX"
+    range 0 48
+    default 16
+
+config Q5_UART_RTS_GPIO
+    int "GPIO RTS/DE do transceiver RS-485"
+    range 0 48
+    default 4
+
+config Q5_UART_BAUD_RATE
+    int "Baud rate"
+    range 1200 2000000
+    default 115200
+
+config Q5_LOCAL_ADDRESS
+    int "Endereço local"
+    range 1 254
+    default 1
+
+config Q5_RX_BUFFER_SIZE
+    int "Buffer RX do driver"
+    range 256 4096
+    default 1024
+
+config Q5_EVENT_QUEUE_SIZE
+    int "Quantidade de eventos na fila"
+    range 10 100
+    default 20
+
+config Q5_FRAME_TIMEOUT_MS
+    int "Timeout de frame incompleto (ms)"
+    range 10 1000
+    default 100
+    help
+        Descarta um frame parcial quando nenhum novo byte chega neste intervalo.
+
+endmenu

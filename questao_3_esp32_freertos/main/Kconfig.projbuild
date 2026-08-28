@@ -1,0 +1,33 @@
+menu "Questão 3 - controle de potência"
+
+config Q3_PWM_GPIO
+    int "GPIO do PWM"
+    range 0 48
+    default 18
+
+config Q3_PWM_FREQUENCY_HZ
+    int "Frequência do PWM (Hz)"
+    range 100 40000
+    default 20000
+
+config Q3_RAMP_PERIOD_MS
+    int "Período de atualização da rampa (ms)"
+    range 1 1000
+    default 20
+
+config Q3_RISE_STEP_PERMILLE
+    int "Incremento de subida por período (0,1%)"
+    range 1 1000
+    default 10
+
+config Q3_FALL_STEP_PERMILLE
+    int "Decremento de descida por período (0,1%)"
+    range 1 1000
+    default 20
+
+config Q3_TARGET_PERCENT
+    int "Potência-alvo da demonstração (%)"
+    range 0 100
+    default 100
+
+endmenu

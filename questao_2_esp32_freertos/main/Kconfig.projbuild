@@ -1,0 +1,42 @@
+menu "Questão 2 - botão"
+
+config Q2_BUTTON_GPIO
+    int "GPIO do botão"
+    range 0 48
+    default 0
+
+config Q2_BUTTON_ACTIVE_LOW
+    bool "Botão ativo em nível baixo"
+    default y
+
+choice Q2_BUTTON_PULL
+    prompt "Pull interno do GPIO"
+    default Q2_BUTTON_PULL_UP
+
+config Q2_BUTTON_PULL_NONE
+    bool "Nenhum"
+
+config Q2_BUTTON_PULL_UP
+    bool "Pull-up"
+
+config Q2_BUTTON_PULL_DOWN
+    bool "Pull-down"
+
+endchoice
+
+config Q2_DEBOUNCE_MS
+    int "Debounce (ms)"
+    range 0 1000
+    default 20
+
+config Q2_PROTECTED_MS
+    int "Tempo no estado PROTECTED (ms)"
+    range 1 60000
+    default 10000
+
+config Q2_SAMPLE_MS
+    int "Período de amostragem (ms)"
+    range 1 100
+    default 5
+
+endmenu
